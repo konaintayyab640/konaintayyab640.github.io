@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Konain Tayyab — Aspiring Full-Stack Developer</title>
+  <meta name="description" content="Career-based portfolio of Muhammad Konain Tayyab, BSCS student (Batch 2024, 5th Semester) and Founder of RoboLumo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-field" id="ambientField" aria-hidden="true">
+    <canvas id="starfieldCanvas"></canvas>
+    <div class="beam beam-1"></div>
+    <div class="beam beam-2"></div>
+    <div class="beam beam-3"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav-shell">
+    <nav class="glass-nav" id="glassNav" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="Muhammad Konain Tayyab Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MKT</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <div class="nav-pill" id="navPill" aria-hidden="true"></div>
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#growth" class="nav-link" data-section="growth">Growth</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open Command Palette">
+          <span>Search</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" hidden>
+    <a href="#home" class="mobile-link active" data-section="home">Home</a>
+    <a href="#about" class="mobile-link" data-section="about">About &amp; Pathway</a>
+    <a href="#skills" class="mobile-link" data-section="skills">Skills &amp; Education</a>
+    <a href="#projects" class="mobile-link" data-section="projects">Projects</a>
+    <a href="#growth" class="mobile-link" data-section="growth">Roadmap &amp; Journal</a>
+    <a href="#contact" class="mobile-link" data-section="contact">Resume &amp; Contact</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- Module 1: Home & Identity -->
+    <section id="home" class="hero section">
+      <div class="hero-stage">
+        <div class="orb-cluster" aria-hidden="true">
+          <div class="aurora-blob aurora-a"></div>
+          <div class="aurora-blob aurora-b"></div>
+          <div class="hero-orb"></div>
+        </div>
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>UMT BSCS &middot; Batch 2024 &middot; 5th Semester</span>
+          </div>
+          <h1 class="hero-title">Muhammad Konain <span class="serif-italic">Tayyab</span></h1>
+          <div class="role-morph-block" aria-live="polite">
+            <div class="role-morph-stage"><span class="role-word" id="roleText">Aspiring Full-Stack Developer</span></div>
+            <div class="role-progress-track" aria-hidden="true"><div class="role-progress-bar" id="roleProgress"></div></div>
+          </div>
+          <p class="hero-lead">
+            BS Computer Science student building full-stack web workflows, C++ OOP systems, and relational SQL databases—while leading <strong>RoboLumo</strong>, a STEM education and robotics startup.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Projects</a>
+            <a href="#contact" class="btn btn-glass">Contact Me</a>
+            <button type="button" class="btn btn-ghost" data-download-resume>Download PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="glass-card kpi-card"><div class="kpi-val">5th Sem</div><div class="kpi-lbl">BSCS Status</div></div>
+        <div class="glass-card kpi-card"><div class="kpi-val">5 Projects</div><div class="kpi-lbl">Case Studies</div></div>
+        <div class="glass-card kpi-card"><div class="kpi-val">1 Startup</div><div class="kpi-lbl">RoboLumo</div></div>
+        <div class="glass-card kpi-card"><div class="kpi-val">2024 Batch</div><div class="kpi-lbl">UMT Intake</div></div>
+      </div>
+
+      <div class="glass-card morph-divider">
+        <div class="morph-emblem" aria-hidden="true"></div>
+        <span><strong>Full-Stack Pathway:</strong> Clean semantic interfaces, relational SQL schemas, OOP reliability, and hands-on STEM robotics.</span>
+      </div>
+    </section>
+
+    <!-- Modules 2 & 3: About Me + Career Pathway -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Modules 02 &amp; 03 &mdash; Identity &amp; Direction</span>
+          <h2 class="section-title">About &amp; <span class="serif-italic">Career Pathway</span></h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="glass-card card-pad">
+          <span class="kicker">About Me</span>
+          <h3>Undergraduate builder focused on practical software</h3>
+          <p>I am pursuing a BS in Computer Science at the University of Management and Technology (UMT). I connect structured backend logic with accessible web interfaces and lead <strong>RoboLumo</strong> to make hands-on robotics approachable.</p>
+          <ul class="bullet-list">
+            <li><strong>Strengths:</strong> Relational SQL modeling, C++ OOP encapsulation, and responsive workflow UIs.</li>
+            <li><strong>Values &amp; Motivation:</strong> Reliability, accessibility, honest documentation, and owning complete user flows.</li>
+          </ul>
+          <div class="honest-note"><strong>Experience Statement:</strong> Undergraduate student with no paid corporate employment or commercial client contracts yet; all work reflects coursework, self-directed practice, and RoboLumo.</div>
+        </article>
+        <article class="glass-card card-pad">
+          <span class="kicker">Career Pathway &mdash; Full-Stack Developer</span>
+          <h3>Role Responsibilities &amp; Fit</h3>
+          <p>Full-Stack Developers build responsive front-ends, connect APIs and relational databases, and maintain reliable validation. Target opportunities: <strong>Full-Stack Intern</strong> or <strong>Junior Web Developer</strong>.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Track</th><th>Core Focus</th><th>Fit</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Full-Stack Developer</strong></td><td>End-to-end UI, APIs &amp; SQL</td><td><span class="tier-badge tier-accent">Primary Fit</span></td></tr>
+                <tr><td>Database / SQL</td><td>Schemas, 3NF &amp; queries</td><td><span class="tier-badge">Strong Base</span></td></tr>
+                <tr><td>OOP / Systems</td><td>C++ classes &amp; billing logic</td><td><span class="tier-badge">Solid Base</span></td></tr>
+                <tr><td>AI / ML</td><td>5th-sem ML &amp; Python basics</td><td><span class="tier-badge">Growing</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ref-row">
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer" class="ref-chip">MDN Web Docs ↗</a>
+            <a href="https://roadmap.sh/full-stack" target="_blank" rel="noopener noreferrer" class="ref-chip">roadmap.sh Full-Stack ↗</a>
+            <a href="https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm" target="_blank" rel="noopener noreferrer" class="ref-chip">BLS Software Developers ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modules 4 & 5: Skills & Education -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Modules 04 &amp; 05 &mdash; Competencies &amp; Coursework</span>
+          <h2 class="section-title">Skills &amp; <span class="serif-italic">Education</span></h2>
+        </div>
+      </div>
+      <div class="three-col">
+        <article class="glass-card card-pad">
+          <h3>Programming &amp; Web</h3>
+          <div class="skill-row"><div class="skill-top"><strong>C++ (OOP)</strong><span class="tier-badge">Applied in coursework</span></div><button type="button" class="evidence-link" data-open-project="carrental">Evidence: Car Rental System →</button></div>
+          <div class="skill-row"><div class="skill-top"><strong>HTML5 &amp; CSS3</strong><span class="tier-badge tier-accent">Applied in project</span></div><button type="button" class="evidence-link" data-open-project="restaurant">Evidence: Restaurant Ordering →</button></div>
+          <div class="skill-row"><div class="skill-top"><strong>Vanilla JavaScript</strong><span class="tier-badge tier-accent">Practiced independently</span></div><button type="button" class="evidence-link" data-open-project="gym">Evidence: Gym Management →</button></div>
+          <div class="skill-row"><div class="skill-top"><strong>Python</strong><span class="tier-badge">Foundational understanding</span></div><span class="evidence-link" style="text-decoration:none;">5th-sem ML coursework</span></div>
+        </article>
+        <article class="glass-card card-pad">
+          <h3>Databases &amp; Systems</h3>
+          <div class="skill-row"><div class="skill-top"><strong>SQL &amp; Relational Design</strong><span class="tier-badge tier-accent">Applied in project</span></div><button type="button" class="evidence-link" data-open-project="ecommerce">Evidence: E-Commerce DB →</button></div>
+          <div class="skill-row"><div class="skill-top"><strong>3-Tier &amp; Schema Modeling</strong><span class="tier-badge">Applied in coursework</span></div><button type="button" class="evidence-link" data-open-project="gym">Evidence: Gym Management →</button></div>
+          <div class="skill-row"><div class="skill-top"><strong>OOP &amp; Cost Engines</strong><span class="tier-badge">Applied in coursework</span></div><button type="button" class="evidence-link" data-open-project="carrental">Evidence: Car Rental System →</button></div>
+          <div class="skill-row"><div class="skill-top"><strong>STEM &amp; Venture Design</strong><span class="tier-badge tier-accent">Founder · Active</span></div><button type="button" class="evidence-link" data-open-project="robolumo">Evidence: RoboLumo →</button></div>
+        </article>
+        <article class="glass-card card-pad">
+          <h3>Learning &amp; Priority Gaps</h3>
+          <ul class="bullet-list">
+            <li><strong>Node.js &amp; Express:</strong> Server routes &amp; JSON validation.</li>
+            <li><strong>REST APIs:</strong> Async <code>fetch()</code> &amp; error recovery.</li>
+            <li><strong>PostgreSQL:</strong> Hosted schemas &amp; migrations.</li>
+            <li><strong>Deployment &amp; Testing:</strong> CI/CD &amp; unit tests (priority gap).</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="glass-card edu-bar">
+        <div class="edu-top">
+          <div>
+            <h3>BS Computer Science &middot; University of Management and Technology (UMT)</h3>
+            <p>Batch 2024 &mdash; 5th Semester (Expected Graduation: 2028) &middot; Horizontal Coursework Track</p>
+          </div>
+          <div class="head-controls">
+            <div class="seg-control" id="courseFilter" role="tablist" aria-label="Filter coursework">
+              <div class="seg-pill" id="courseSegPill" aria-hidden="true"></div>
+              <button type="button" class="seg-btn active" data-course-filter="current">Current 5th Sem</button>
+              <button type="button" class="seg-btn" data-course-filter="all">All Core Tech</button>
+            </div>
+            <div class="carousel-nav">
+              <button type="button" class="arrow-btn" data-scroll-target="coursesTrack" data-dir="-1" aria-label="Scroll courses left">←</button>
+              <button type="button" class="arrow-btn" data-scroll-target="coursesTrack" data-dir="1" aria-label="Scroll courses right">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="h-scroll" id="coursesTrack">
+          <div class="course-slide">
+            <h4>AI &amp; Algorithms</h4>
+            <div class="course-chips">
+              <span class="course-chip current" data-status="current">Machine Learning</span>
+              <span class="course-chip current" data-status="current">Algorithms (CC342)</span>
+              <span class="course-chip is-hidden" data-status="core">Discrete Structures</span>
+              <span class="course-chip is-hidden" data-status="core">Linear Algebra</span>
+              <span class="course-chip is-hidden" data-status="core">Probability &amp; Stats</span>
+            </div>
+          </div>
+          <div class="course-slide">
+            <h4>Systems &amp; Security</h4>
+            <div class="course-chips">
+              <span class="course-chip current" data-status="current">Operating Systems</span>
+              <span class="course-chip current" data-status="current">Information Security</span>
+              <span class="course-chip is-hidden" data-status="core">Computer Architecture</span>
+              <span class="course-chip is-hidden" data-status="core">Computer Networks</span>
+              <span class="course-chip is-hidden" data-status="core">Digital Logic Design</span>
+            </div>
+          </div>
+          <div class="course-slide">
+            <h4>Software &amp; Web Engineering</h4>
+            <div class="course-chips">
+              <span class="course-chip current" data-status="current">Web Technologies</span>
+              <span class="course-chip is-hidden" data-status="core">Programming Fundamentals</span>
+              <span class="course-chip is-hidden" data-status="core">OOP (C++)</span>
+              <span class="course-chip is-hidden" data-status="core">Data Structures</span>
+              <span class="course-chip is-hidden" data-status="core">Software Engineering</span>
+              <span class="course-chip is-hidden" data-status="core">Database Systems</span>
+            </div>
+          </div>
+          <div class="course-slide">
+            <h4>Product &amp; Venture</h4>
+            <div class="course-chips">
+              <span class="course-chip current" data-status="current">Innovation &amp; Entrepreneurship</span>
+              <span class="course-chip current" data-status="current">English Immersion</span>
+            </div>
+          </div>
+        </div>
+        <p class="cert-note">Certifications: None claimed yet; learning is demonstrated through coursework and the 5 projects below.</p>
+      </article>
+    </section>
+
+    <!-- Modules 6 & 7: Projects Horizontal Carousel (Flagship -> Minor) -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Modules 06 &amp; 07 &mdash; Horizontal Project Showcase</span>
+          <h2 class="section-title">Projects &amp; <span class="serif-italic">13-Point Case Studies</span></h2>
+        </div>
+        <div class="carousel-nav">
+          <button type="button" class="arrow-btn" data-scroll-target="projectsGrid" data-dir="-1" aria-label="Scroll projects left">←</button>
+          <button type="button" class="arrow-btn" data-scroll-target="projectsGrid" data-dir="1" aria-label="Scroll projects right">→</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="seg-control" id="projectFilter" role="tablist" aria-label="Filter projects">
+          <div class="seg-pill" id="projectSegPill" aria-hidden="true"></div>
+          <button type="button" class="seg-btn active" data-filter="all">All (5)</button>
+          <button type="button" class="seg-btn" data-filter="startup">Startup</button>
+          <button type="button" class="seg-btn" data-filter="web">Web &amp; Systems</button>
+          <button type="button" class="seg-btn" data-filter="cpp">C++ &amp; SQL</button>
+        </div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="projectSearch" placeholder="Search projects or tech..." aria-label="Search projects" />
+        </div>
+      </div>
+
+      <div class="h-scroll" id="projectsGrid">
+        <div class="robolumo-wrap" data-category="startup" data-search="robolumo stem education robotics kits modules school workflows founder">
+          <div class="robolumo-beam" aria-hidden="true"></div>
+          <article class="glass-card project-card" data-project="robolumo" tabindex="0" role="button" aria-label="Open RoboLumo 13-point case study">
+            <div class="project-preview">
+              <div class="mock-frame">
+                <div class="mock-bar"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-tag">FLAGSHIP // ROBOLUMO</span></div>
+                <div class="mock-rl-grid">
+                  <div class="mock-box"><span class="mock-k">01</span><strong>Robotics Kits</strong><span class="mock-line w-80"></span><span class="mock-line w-45"></span></div>
+                  <div class="mock-box"><span class="mock-k">02</span><strong>Guided Modules</strong><span class="mock-line w-80"></span><span class="mock-line w-60"></span></div>
+                  <div class="mock-box"><span class="mock-k">03</span><strong>Lab Workflows</strong><span class="mock-line w-60"></span><span class="mock-line w-45"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="badge badge-accent">Startup &middot; Founder</span><span class="badge">Active</span></div>
+              <h3>RoboLumo</h3>
+              <p>STEM education and robotics startup focused on hands-on robotics kits, guided engineering modules, and school-ready lab workflows.</p>
+              <div class="project-foot"><span class="stack-tags">STEM &middot; Robotics &middot; EdTech</span><span class="open-cue">13-Point Case Study →</span></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="glass-card project-card" data-category="web" data-project="gym" data-search="gym management system members trainers plans payments equipment analytics" tabindex="0" role="button" aria-label="Open Gym Management System case study">
+          <div class="project-preview">
+            <div class="mock-frame">
+              <div class="mock-bar"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-tag">GYM OPS // MANAGEMENT</span></div>
+              <div class="mock-table">
+                <div class="mock-row head"><span>Member</span><span>Plan</span><span>Status</span></div>
+                <div class="mock-row"><span>Member #101</span><span>Quarterly</span><span class="pill-mini">Active</span></div>
+                <div class="mock-row"><span>Member #102</span><span>Monthly</span><span class="pill-mini">Paid</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="badge">Web &amp; Systems</span><span class="badge">Completed</span></div>
+            <h3>Gym Management System</h3>
+            <p>Management workflow for organizing member profiles, trainers, membership plans, payments, equipment, and analytics.</p>
+            <div class="project-foot"><span class="stack-tags">HTML &middot; CSS &middot; JS &middot; SQL</span><span class="open-cue">13-Point Case Study →</span></div>
+          </div>
+        </article>
+
+        <article class="glass-card project-card" data-category="web" data-project="restaurant" data-search="restaurant web ordering system menu cart order confirmation" tabindex="0" role="button" aria-label="Open Restaurant Web Ordering System case study">
+          <div class="project-preview">
+            <div class="mock-frame">
+              <div class="mock-bar"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-tag">ORDER FLOW // WEB POS</span></div>
+              <div class="mock-split">
+                <div class="mock-col">
+                  <div class="mock-item"><span>Signature Platter</span><b>#01</b></div>
+                  <div class="mock-item"><span>Fresh Shake</span><b>#02</b></div>
+                </div>
+                <div class="mock-ticket"><span class="mock-k">CART</span><div class="mock-line w-80"></div><div class="mock-btn-mini">Confirm Order</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="badge">Web &amp; Systems</span><span class="badge">Completed</span></div>
+            <h3>Restaurant Web Ordering System</h3>
+            <p>Web ordering platform with categorized menu browsing, live cart state management, and order confirmation.</p>
+            <div class="project-foot"><span class="stack-tags">HTML &middot; CSS &middot; JS</span><span class="open-cue">13-Point Case Study →</span></div>
+          </div>
+        </article>
+
+        <article class="glass-card project-card" data-category="cpp" data-project="carrental" data-search="car rental system c++ oop vehicle customer bookings returns cost calculation" tabindex="0" role="button" aria-label="Open Car Rental System case study">
+          <div class="project-preview">
+            <div class="mock-frame">
+              <div class="mock-bar"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-tag">C++ OOP // MINOR</span></div>
+              <div class="mock-nodes" aria-hidden="true">
+                <div class="node-box"><span>Fleet</span><em>OOP</em></div><span class="node-arrow">→</span>
+                <div class="node-box"><span>Booking</span><em>ID</em></div><span class="node-arrow">→</span>
+                <div class="node-box"><span>Cost</span><em>CLI</em></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="badge">C++ OOP</span><span class="badge">Coursework</span></div>
+            <h3>Car Rental System</h3>
+            <p>Object-oriented C++ system managing vehicle and customer records, bookings, returns, and cost calculation.</p>
+            <div class="project-foot"><span class="stack-tags">C++ &middot; OOP</span><span class="open-cue">13-Point Case Study →</span></div>
+          </div>
+        </article>
+
+        <article class="glass-card project-card" data-category="cpp" data-project="ecommerce" data-search="e-commerce database system sql relational customers products orders payments queries" tabindex="0" role="button" aria-label="Open E-Commerce Database System case study">
+          <div class="project-preview">
+            <div class="mock-frame">
+              <div class="mock-bar"><span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-tag">SQL // MINOR</span></div>
+              <div class="mock-schema" aria-hidden="true">
+                <div class="schema-box"><strong>Customers</strong><span>PK</span></div>
+                <div class="schema-box"><strong>Orders</strong><span>FK</span></div>
+                <div class="schema-box"><strong>Payments</strong><span>JOIN</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="badge">SQL &amp; Schema</span><span class="badge">Coursework</span></div>
+            <h3>E-Commerce Database System</h3>
+            <p>Relational SQL database design for customers, products, orders, and payments with normalized reporting queries.</p>
+            <div class="project-foot"><span class="stack-tags">SQL &middot; 3NF</span><span class="open-cue">13-Point Case Study →</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="glass-card empty-state" id="emptyState" hidden>
+        <p>No projects match your current filter or search query.</p>
+        <button type="button" class="btn btn-glass btn-sm" id="resetProjectFilters">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Modules 8 & 10: Combined Horizontal Growth Carousel (Roadmap + Journal) -->
+    <section id="growth" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Modules 08 &amp; 10 &mdash; Horizontal Growth Track</span>
+          <h2 class="section-title">Roadmap &amp; <span class="serif-italic">Learning Journal</span></h2>
+        </div>
+        <div class="head-controls">
+          <div class="seg-control" id="growthFilter" role="tablist" aria-label="Filter roadmap and journal">
+            <div class="seg-pill" id="growthSegPill" aria-hidden="true"></div>
+            <button type="button" class="seg-btn active" data-growth-filter="all">All</button>
+            <button type="button" class="seg-btn" data-growth-filter="roadmap">Roadmap</button>
+            <button type="button" class="seg-btn" data-growth-filter="journal">Journal</button>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="arrow-btn" data-scroll-target="growthTrack" data-dir="-1" aria-label="Scroll growth track left">←</button>
+            <button type="button" class="arrow-btn" data-scroll-target="growthTrack" data-dir="1" aria-label="Scroll growth track right">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-scroll" id="growthTrack">
+        <article class="glass-card growth-card" data-growth-type="roadmap">
+          <div class="road-top"><span class="road-time">Months 1–2 · Roadmap</span><span class="tier-badge tier-accent">In Progress</span></div>
+          <h4>Front-End Portfolio &amp; Accessibility</h4>
+          <p>Responsive 12-module portfolio tested at 360px, 768px &amp; 1280px with keyboard navigation.</p>
+        </article>
+        <article class="glass-card growth-card" data-growth-type="roadmap">
+          <div class="road-top"><span class="road-time">Months 3–4 · Roadmap</span><span class="tier-badge tier-accent">In Progress</span></div>
+          <h4>Async JavaScript &amp; REST APIs</h4>
+          <p>API-connected Restaurant Ordering UI with loading states and error recovery.</p>
+        </article>
+        <article class="glass-card growth-card" data-growth-type="roadmap">
+          <div class="road-top"><span class="road-time">Months 5–8 · Roadmap</span><span class="tier-badge">Planned</span></div>
+          <h4>Full-Stack Backend &amp; SQL Upgrade</h4>
+          <p>Node.js/Express + PostgreSQL Gym Management backend with CRUD and validation.</p>
+        </article>
+        <article class="glass-card growth-card" data-growth-type="roadmap">
+          <div class="road-top"><span class="road-time">Months 9–12 · Roadmap</span><span class="tier-badge">Planned</span></div>
+          <h4>AI/ML Integration &amp; Internship Readiness</h4>
+          <p>Automated tests, RoboLumo portal, and internship-ready repositories.</p>
+        </article>
+        <article class="glass-card growth-card" data-growth-type="journal">
+          <div class="road-top"><span class="road-time">Dec 2026 · Journal</span><span class="tier-badge">C++ OOP</span></div>
+          <h4>Encapsulating Fleet Bookings</h4>
+          <p>Guarded availability flags and positive durations inside class methods.</p>
+          <button type="button" class="journal-toggle" data-journal-toggle>View snippet +</button>
+          <pre class="journal-note" hidden>if (!car.isAvailable || days &lt;= 0) return false;
+double total = days * car.dailyRate + lateFee;</pre>
+        </article>
+        <article class="glass-card growth-card" data-growth-type="journal">
+          <div class="road-top"><span class="road-time">Nov 2026 · Journal</span><span class="tier-badge">SQL Design</span></div>
+          <h4>OrderItems Price Snapshots</h4>
+          <p>Captured <code>unit_price</code> in a junction table so catalog edits never alter invoices.</p>
+          <button type="button" class="journal-toggle" data-journal-toggle>View snippet +</button>
+          <pre class="journal-note" hidden>SELECT o.order_id, SUM(oi.qty * oi.unit_price) AS total
+FROM Orders o JOIN OrderItems oi ON o.order_id = oi.order_id;</pre>
+        </article>
+        <article class="glass-card growth-card" data-growth-type="journal">
+          <div class="road-top"><span class="road-time">Oct 2026 · Journal</span><span class="tier-badge">Front-End UI</span></div>
+          <h4>Sandbox-Safe Theme Persistence</h4>
+          <p>Wrapped <code>localStorage</code> in <code>try/catch</code> for embedded frames.</p>
+          <button type="button" class="journal-toggle" data-journal-toggle>View snippet +</button>
+          <pre class="journal-note" hidden>try { localStorage.setItem("mkt-theme", next); }
+catch (_) { /* sandbox-safe fallback */ }</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modules 9 & 11: Resume & Contact -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Modules 09 &amp; 11 &mdash; Resume &amp; Inquiries</span>
+          <h2 class="section-title">Resume &amp; <span class="serif-italic">Contact</span></h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="glass-card card-pad">
+          <span class="kicker">Downloadable Resume &amp; Direct Channel</span>
+          <h3>Ready for internship review</h3>
+          <p>Download a clean, single-page PDF resume generated directly from my portfolio details—no private academic records included.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" data-download-resume style="flex:1;">Download PDF ↓</button>
+            <button type="button" class="btn btn-glass" id="openResumeSheetBtn">View / Save PDF</button>
+          </div>
+          <div class="email-box">
+            <div>
+              <span class="email-label">Direct Email</span>
+              <a href="mailto:konain.tayyab640@gmail.com" class="email-val">konain.tayyab640@gmail.com</a>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" id="copyEmailBtn">Copy</button>
+          </div>
+          <p style="font-size:12px;color:var(--faint);">Only genuine contact details are listed. Form submissions use Formspree when configured, otherwise open a mailto: draft.</p>
+        </article>
+
+        <form class="glass-card card-pad" id="contactForm" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="cName">Name *</label>
+              <input type="text" id="cName" name="name" placeholder="Full name" required />
+              <span class="field-err" id="errName" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="cEmail">Email Address *</label>
+              <input type="email" id="cEmail" name="email" placeholder="you@example.com" required />
+              <span class="field-err" id="errEmail" role="alert"></span>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="cPhone">Phone Number *</label>
+              <input type="tel" id="cPhone" name="phone" placeholder="+92 300 0000000" required />
+              <span class="field-err" id="errPhone" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject / Project or Internship Type *</label>
+              <input type="text" id="cSubject" name="subject" placeholder="Full-Stack Internship or Project" required />
+              <span class="field-err" id="errSubject" role="alert"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cMessage">Message *</label>
+            <textarea id="cMessage" name="message" rows="3" placeholder="Tell me about your project or internship inquiry (min 10 characters)..." required></textarea>
+            <span class="field-err" id="errMessage" role="alert"></span>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Send Message</button>
+          <div class="form-outcome" id="formOutcome" hidden role="status" aria-live="polite">
+            <span id="formOutcomeText"></span>
+            <div class="outcome-actions">
+              <a href="#" id="mailtoFallback" class="btn btn-primary btn-sm">Open Mailto Draft ↗</a>
+              <button type="button" id="copyDraftBtn" class="btn btn-glass btn-sm">Copy Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Module 12: Footer & Back to Top -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Muhammad Konain Tayyab &middot; BSCS Portfolio</span>
+      <div class="footer-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#growth">Growth</a><a href="#contact">Contact</a>
+        <span>Press <kbd>⌘K</kbd></span>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- 13-Point Case Study Drawer -->
+  <div class="modal-backdrop drawer-backdrop" id="drawerBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="case-drawer">
+      <div class="drawer-head">
+        <div><span class="badge badge-accent" id="drawerCategory">Category</span><h3 id="drawerTitle">Project Title</h3></div>
+        <button type="button" class="icon-close" id="drawerClose" aria-label="Close case study">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Resume Summary & Print Modal -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="glass-card resume-modal-sheet">
+      <div class="drawer-head" style="padding:0 0 14px;margin-bottom:14px;">
+        <div><span class="badge badge-accent">Executive Resume</span><h3 id="resumeModalTitle">Muhammad Konain Tayyab</h3></div>
+        <button type="button" class="icon-close" id="resumeModalClose" aria-label="Close resume modal">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted);">
+        <p><strong style="color:var(--text-strong);">Role:</strong> Aspiring Full-Stack Developer &middot; Founder of RoboLumo</p>
+        <p><strong style="color:var(--text-strong);">Email:</strong> konain.tayyab640@gmail.com</p>
+        <p><strong style="color:var(--text-strong);">Education:</strong> BS Computer Science, UMT &middot; Batch 2024 (5th Semester)</p>
+        <p><strong style="color:var(--text-strong);">5th Sem In Progress:</strong> Machine Learning, Design &amp; Analysis of Algorithms, Operating Systems, Information Security, Web Technologies, Innovation &amp; Entrepreneurship.</p>
+        <p><strong style="color:var(--text-strong);">Projects:</strong> RoboLumo, Gym Management System, Restaurant Web Ordering System, Car Rental System (C++ OOP), E-Commerce Database System (SQL).</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-primary" data-download-resume style="flex:1;">Download PDF ↓</button>
+          <button type="button" class="btn btn-glass" id="printResumeBtn">Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="glass-card cmd-sheet">
+      <div class="cmd-input-row">
+        <input type="text" id="cmdInput" placeholder="Jump to section, open case study, download resume..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
